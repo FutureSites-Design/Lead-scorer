@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Centrale lead-tabel van het CRM. De Lead-scorer vult dezelfde tabel,
+// er is geen apart systeem.
+model Lead {
+  id          String  @id @default(cuid())
+  companyName String // bedrijfsnaam
+  industry    String? // branche, bijv. "makelaar"
+  city        String? // plaats
+  address     String?
+  website     String? // volledige URL zoals gevonden
+  domain      String? @unique // genormaliseerd domein, sleutel voor ontdubbelen
+  phone       String?
+  category    String? // categorie volgens de bron
+  noWebsite   Boolean @default(false) // label "geen website"
+
+  // Herkomst
+  source  String  @default("handmatig") // google_places | openstreetmap | csv | handmatig
+  placeId String? @unique // Google place_id
+  osmId   String? @unique // bijv. "node/123"
+
+  // Lead-scorer
+  score      Int? // 0 tot 100
+  reasons    Json? // [{ code, points, detail }]
+  platform   String? // wordpress | wix | squarespace | jimdo | webflow | framer | onbekend
+  scanData   Json? // alle ruwe meetwaarden
+  scanStatus String    @default("niet_gescand") // niet_gescand | klaar | niet_bereikbaar | geen_website | robots_geblokkeerd | fout
+  scannedAt  DateTime?
+
+  // Pijplijn
+  status     String  @default("nieuw") // nieuw | benaderd | reactie | gesprek | klant | afgewezen
+  inPipeline Boolean @default(false)
+  notes      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([score])
+  @@index([status])
+  @@index([industry])
+  @@index([platform])
+}
+
+// Voortgang van een zoek- of scanopdracht, voor de voortgangsindicatie.
+model ScanJob {
+  id         String    @id @default(cuid())
+  kind       String // zoeken | csv | opnieuw
+  input      Json
+  phase      String    @default("wachtrij") // wachtrij | zoeken | scannen | klaar | fout
+  total      Int       @default(0)
+  done       Int       @default(0)
+  failed     Int       @default(0)
+  skipped    Int       @default(0) // binnen cache-periode
+  message    String?
+  leadIds    Json? // string[]
+  log        Json? // string[] met de laatste meldingen
+  createdAt  DateTime  @default(now())
+  finishedAt DateTime?
+}

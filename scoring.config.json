@@ -1,0 +1,221 @@
+{
+  "versie": 1,
+  "toelichting": "Gewichten zijn punten die bij de score worden opgeteld (negatief mag). De eindscore is de som, afgekapt op 0 tot 100. Zet 'actief' op false om een regel uit te zetten. Na opslaan geldt de nieuwe config bij de volgende scan of bij 'Scores herberekenen'.",
+  "cacheDagen": 14,
+  "regels": {
+    "NO_WEBSITE": {
+      "actief": true,
+      "gewicht": 40,
+      "label": "Geen website",
+      "uitleg": "Dit bedrijf heeft geen eigen website gevonden. Klanten vinden het alleen via Google of sociale media."
+    },
+    "SITE_UNREACHABLE": {
+      "actief": true,
+      "gewicht": 30,
+      "label": "Website niet bereikbaar",
+      "uitleg": "De website laadde niet tijdens de scan (offline, verlopen domein of serverfout)."
+    },
+    "NO_SSL": {
+      "actief": true,
+      "gewicht": 15,
+      "label": "Geen geldige HTTPS",
+      "uitleg": "De site heeft geen (geldig) beveiligingscertificaat. Browsers tonen 'Niet veilig'."
+    },
+    "NO_HTTPS_REDIRECT": {
+      "actief": true,
+      "gewicht": 5,
+      "label": "Geen doorverwijzing naar HTTPS",
+      "uitleg": "Wie de site via http:// opent, blijft op de onveilige versie."
+    },
+    "NO_VIEWPORT": {
+      "actief": true,
+      "gewicht": 20,
+      "label": "Niet geschikt voor mobiel",
+      "uitleg": "De site mist de viewport-instelling, dus op een telefoon is alles klein en moet je inzoomen."
+    },
+    "SLOW_MOBILE": {
+      "actief": true,
+      "gewicht": 25,
+      "drempel": 50,
+      "label": "Trage mobiele site",
+      "uitleg": "De mobiele prestatiescore van Google PageSpeed is laag. Bezoekers haken af voordat de pagina laadt."
+    },
+    "MEDIOCRE_MOBILE": {
+      "actief": true,
+      "gewicht": 10,
+      "drempel": 90,
+      "label": "Mobiele snelheid kan beter",
+      "uitleg": "De mobiele prestatiescore is redelijk, maar niet goed (onder de drempel)."
+    },
+    "SLOW_LCP": {
+      "actief": true,
+      "gewicht": 10,
+      "drempelMs": 4000,
+      "label": "Hoofdinhoud verschijnt laat",
+      "uitleg": "Het grootste element op de pagina (LCP) verschijnt pas na enkele seconden op mobiel."
+    },
+    "HIGH_CLS": {
+      "actief": true,
+      "gewicht": 5,
+      "drempel": 0.25,
+      "label": "Verspringende pagina",
+      "uitleg": "Onderdelen verschuiven tijdens het laden (hoge CLS), waardoor bezoekers misklikken."
+    },
+    "NO_CTA": {
+      "actief": true,
+      "gewicht": 15,
+      "label": "Geen duidelijke actieknop",
+      "uitleg": "Bovenaan de pagina staat geen knop als 'Offerte aanvragen', 'Contact' of 'Bel ons'."
+    },
+    "NO_CONTACT_FORM": {
+      "actief": true,
+      "gewicht": 10,
+      "label": "Geen contactformulier",
+      "uitleg": "Er is geen contactformulier gevonden op de homepage of de contactpagina."
+    },
+    "NO_TEL_LINK": {
+      "actief": true,
+      "gewicht": 5,
+      "label": "Telefoonnummer niet klikbaar",
+      "uitleg": "Op mobiel kun je niet met een tik bellen (geen tel:-link)."
+    },
+    "NO_BOOKING_TOOL": {
+      "actief": true,
+      "gewicht": 5,
+      "label": "Geen online afspraak of offerte-tool",
+      "uitleg": "Bezoekers kunnen niet zelf online een afspraak inplannen of een offerte aanvragen."
+    },
+    "OUTDATED_COPYRIGHT": {
+      "actief": true,
+      "gewicht": 10,
+      "maxJarenOud": 2,
+      "label": "Verouderd copyrightjaar",
+      "uitleg": "Het jaartal in de footer is ouder dan 2 jaar. Dat wekt de indruk dat de site niet wordt bijgehouden."
+    },
+    "NO_TITLE": {
+      "actief": true,
+      "gewicht": 5,
+      "label": "Geen paginatitel",
+      "uitleg": "De pagina heeft geen titel. Slecht voor Google en voor het tabblad in de browser."
+    },
+    "NO_META_DESCRIPTION": {
+      "actief": true,
+      "gewicht": 5,
+      "label": "Geen meta description",
+      "uitleg": "Er is geen omschrijving voor in de zoekresultaten van Google."
+    },
+    "NO_OPEN_GRAPH": {
+      "actief": true,
+      "gewicht": 3,
+      "label": "Geen deelvoorbeeld (Open Graph)",
+      "uitleg": "Bij delen via WhatsApp of LinkedIn verschijnt geen nette afbeelding en titel."
+    },
+    "LEGACY_TAGS": {
+      "actief": true,
+      "gewicht": 10,
+      "label": "Verouderde techniek",
+      "uitleg": "De site gebruikt verouderde onderdelen zoals Flash, frames, <font> of <marquee>."
+    },
+    "TABLE_LAYOUT": {
+      "actief": true,
+      "gewicht": 10,
+      "label": "Opbouw met tabellen",
+      "uitleg": "De pagina is opgebouwd met tabellen, een techniek van rond 2000 die slecht werkt op mobiel."
+    },
+    "DIY_PLATFORM": {
+      "actief": true,
+      "gewicht": 5,
+      "platforms": ["wix", "jimdo", "squarespace"],
+      "label": "Doe-het-zelf websitebouwer",
+      "uitleg": "De site is gemaakt met een websitebouwer. Vaak zelf in elkaar gezet en klaar voor een professionele stap."
+    },
+    "MODERN_FAST_PLATFORM": {
+      "actief": true,
+      "gewicht": -50,
+      "platforms": ["framer", "webflow"],
+      "drempel": 80,
+      "label": "Al een moderne, snelle site",
+      "uitleg": "De site draait op Framer of Webflow en scoort goed op snelheid. Weinig te winnen."
+    }
+  },
+  "herkenning": {
+    "ctaWoorden": [
+      "offerte",
+      "contact",
+      "afspraak",
+      "bel",
+      "bel ons",
+      "bellen",
+      "plan",
+      "inplannen",
+      "aanvragen",
+      "vraag aan",
+      "waardebepaling",
+      "reserveer",
+      "reserveren",
+      "boek",
+      "boeken",
+      "gratis",
+      "kennismaking",
+      "neem contact op",
+      "whatsapp"
+    ],
+    "bovenDeVouwTekens": 1500,
+    "boekingsDomeinen": [
+      "calendly.com",
+      "acuityscheduling.com",
+      "as.me",
+      "salonized.com",
+      "treatwell.nl",
+      "simplybook.me",
+      "setmore.com",
+      "youcanbook.me",
+      "cal.com",
+      "zcal.co",
+      "timify.com",
+      "planyo.com",
+      "outlook.office365.com/owa/calendar",
+      "outlook.office.com/bookings",
+      "bookings.cloud.microsoft",
+      "tidycal.com",
+      "onlineafspraken.nl",
+      "afspraakmaken.nl",
+      "realworks.nl",
+      "typeform.com",
+      "tally.so",
+      "jotform.com"
+    ],
+    "boekingsTeksten": [
+      "online afspraak",
+      "afspraak maken",
+      "afspraak inplannen",
+      "plan een afspraak",
+      "plan direct",
+      "direct boeken",
+      "online boeken",
+      "offerte aanvragen",
+      "offerte berekenen",
+      "vraag een offerte aan",
+      "waardebepaling aanvragen",
+      "gratis waardebepaling",
+      "bezichtiging aanvragen",
+      "bezichtiging plannen"
+    ],
+    "formulierDiensten": [
+      "wpcf7",
+      "gform",
+      "gravityforms",
+      "wpforms",
+      "elementor-form",
+      "ninja-forms",
+      "hsforms",
+      "hs-form",
+      "formspree.io",
+      "typeform.com",
+      "jotform.com",
+      "tally.so",
+      "docs.google.com/forms",
+      "forms.office.com"
+    ]
+  }
+}
