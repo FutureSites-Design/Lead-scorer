@@ -125,14 +125,21 @@
     "DIY_PLATFORM": {
       "actief": true,
       "gewicht": 5,
-      "platforms": ["wix", "jimdo", "squarespace"],
+      "platforms": [
+        "wix",
+        "jimdo",
+        "squarespace"
+      ],
       "label": "Doe-het-zelf websitebouwer",
       "uitleg": "De site is gemaakt met een websitebouwer. Vaak zelf in elkaar gezet en klaar voor een professionele stap."
     },
     "MODERN_FAST_PLATFORM": {
       "actief": true,
       "gewicht": -50,
-      "platforms": ["framer", "webflow"],
+      "platforms": [
+        "framer",
+        "webflow"
+      ],
       "drempel": 80,
       "label": "Al een moderne, snelle site",
       "uitleg": "De site draait op Framer of Webflow en scoort goed op snelheid. Weinig te winnen."
@@ -179,11 +186,7 @@
       "bookings.cloud.microsoft",
       "tidycal.com",
       "onlineafspraken.nl",
-      "afspraakmaken.nl",
-      "realworks.nl",
-      "typeform.com",
-      "tally.so",
-      "jotform.com"
+      "afspraakmaken.nl"
     ],
     "boekingsTeksten": [
       "online afspraak",
