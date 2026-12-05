@@ -118,7 +118,10 @@ export async function scanSite(website: string, opts: { pagespeed?: boolean } = 
       if (!isTlsError(err) && errorCode(err) !== "ECONNREFUSED") {
         return { status: "niet_bereikbaar", error: describeError(err), url: website, scannedAt, durationMs: Date.now() - started };
       }
-      httpsError = describeError(err);
+      const code = errorCode(err);
+      httpsError = ["ERR_SSL_WRONG_VERSION_NUMBER", "EPROTO", "ECONNREFUSED"].includes(code)
+        ? "server biedt geen HTTPS aan"
+        : describeError(err);
       scheme = "http";
       try {
         robots = await robotsFor(`http://${host}`);

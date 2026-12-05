@@ -29,6 +29,7 @@ describe("scanSite", () => {
     const r = await scanSite(`https://${base}/`, { pagespeed: false });
     expect(r.status).toBe("klaar");
     expect(r.https?.valid).toBe(false);
+    expect(r.https?.error).toBe("server biedt geen HTTPS aan");
     expect(r.html?.copyrightYear).toBe(2015);
     expect(r.html?.contactForm).toEqual({ found: true, via: "formulier met berichtveld op contactpagina" });
     expect(r.contactPageChecked).toBe(`http://${base}/contact.htm`);
