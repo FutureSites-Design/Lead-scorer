@@ -22,6 +22,7 @@ const TLS_CODES = new Set([
 function errorCode(err: unknown): string {
   const e = err as { name?: string; code?: string; cause?: { code?: string; cause?: { code?: string } } };
   if (e?.name === "TimeoutError" || e?.name === "AbortError") return "TIMEOUT";
+  if ((e?.cause as { message?: string })?.message === "bad port") return "BAD_PORT";
   return e?.cause?.code ?? e?.cause?.cause?.code ?? e?.code ?? "ONBEKEND";
 }
 
@@ -39,6 +40,7 @@ export function describeError(err: unknown): string {
     ENOTFOUND: "domein bestaat niet of heeft geen DNS",
     EAI_AGAIN: "DNS tijdelijk niet bereikbaar",
     ECONNREFUSED: "verbinding geweigerd",
+    BAD_PORT: "poort niet toegestaan",
     ECONNRESET: "verbinding verbroken",
     EHOSTUNREACH: "server onbereikbaar",
     CERT_HAS_EXPIRED: "certificaat verlopen",

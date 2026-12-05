@@ -40,6 +40,7 @@ export function parseCompaniesCsv(text: string): { companies: CsvCompany[]; erro
   const errors: string[] = [];
   const companies: CsvCompany[] = [];
   rows.forEach((row, i) => {
+    if (Object.values(row).every((v) => !v)) return;
     const c: Record<string, string> = {};
     for (const [k, v] of Object.entries(row)) {
       const field = ALIASES[k];
