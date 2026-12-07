@@ -10,7 +10,8 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "db:push": "prisma db push",
-    "scan": "tsx scripts/proefscan.ts"
+    "scan": "tsx scripts/proefscan.ts",
+    "crm-score": "tsx scripts/crm-score.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
