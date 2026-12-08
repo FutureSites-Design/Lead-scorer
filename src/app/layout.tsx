@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = { title: "FutureSites CRM" };
 
 const NAV = [
+  { href: "/snelscan", label: "Snelscan" },
   { href: "/pijplijn", label: "Pijplijn" },
   { href: "/lead-scorer", label: "Lead-scorer" },
 ];
